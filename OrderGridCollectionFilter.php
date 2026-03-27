@@ -55,7 +55,7 @@ class OrderGridCollectionFilter
                 }
             }
 
-            $fieldName = $subject->getConnection()->quoteIdentifier('main_table.' . $field);
+            $fieldName = (strpos($field, '.') === false) ? 'main_table.' . $field : $field;
             $condition = $subject->getConnection()->prepareSqlCondition($fieldName, $condition);
             $subject->getSelect()->where($condition, null, Select::TYPE_CONDITION);
             $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
